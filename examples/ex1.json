@@ -1,0 +1,110 @@
+{
+    "edges": [
+        {
+            "capacity": 10,
+            "from": 1,
+            "id": 1,
+            "to": 2
+        },
+        {
+            "capacity": 10,
+            "from": 2,
+            "id": 2,
+            "to": 3
+        },
+        {
+            "capacity": 10,
+            "from": 3,
+            "id": 3,
+            "to": 6
+        },
+        {
+            "capacity": 10,
+            "from": 6,
+            "id": 4,
+            "to": 4
+        },
+        {
+            "capacity": 10,
+            "from": 7,
+            "id": 5,
+            "to": 2
+        },
+        {
+            "capacity": 10,
+            "from": 2,
+            "id": 6,
+            "to": 7
+        },
+        {
+            "capacity": 10,
+            "from": 5,
+            "id": 7,
+            "to": 7
+        },
+        {
+            "capacity": 10,
+            "from": 5,
+            "id": 8,
+            "to": 4
+        },
+        {
+            "capacity": 10,
+            "from": 5,
+            "id": 9,
+            "to": 1
+        },
+        {
+            "capacity": 10,
+            "from": 4,
+            "id": 10,
+            "to": 5
+        }
+    ],
+    "format": "potok-project",
+    "nodes": [
+        {
+            "id": 1,
+            "role": "source",
+            "x": -328,
+            "y": -199
+        },
+        {
+            "id": 2,
+            "role": "intermediate",
+            "x": -184,
+            "y": -281
+        },
+        {
+            "id": 3,
+            "role": "intermediate",
+            "x": -6,
+            "y": -273
+        },
+        {
+            "id": 4,
+            "role": "intermediate",
+            "x": -299,
+            "y": 168
+        },
+        {
+            "id": 5,
+            "role": "sink",
+            "x": 112,
+            "y": 225
+        },
+        {
+            "id": 6,
+            "role": "intermediate",
+            "x": 162,
+            "y": -207
+        },
+        {
+            "id": 7,
+            "role": "intermediate",
+            "x": 34,
+            "y": -23
+        }
+    ],
+    "version": 1
+}

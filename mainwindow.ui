@@ -1,0 +1,722 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>ПС «Поток»</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="centralLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="GraphView" name="view">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1280</width>
+     <height>18</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>&amp;Файл</string>
+    </property>
+    <widget class="QMenu" name="menuExport">
+     <property name="title">
+      <string>&amp;Экспорт</string>
+     </property>
+     <addaction name="actExportPng"/>
+     <addaction name="actExportSvg"/>
+     <addaction name="actExportCsv"/>
+     <addaction name="actExportJson"/>
+    </widget>
+    <addaction name="actNew"/>
+    <addaction name="actOpen"/>
+    <addaction name="separator"/>
+    <addaction name="actSave"/>
+    <addaction name="actSaveAs"/>
+    <addaction name="separator"/>
+    <addaction name="actImportCsv"/>
+    <addaction name="menuExport"/>
+    <addaction name="separator"/>
+    <addaction name="actExit"/>
+   </widget>
+   <widget class="QMenu" name="menuEdit">
+    <property name="title">
+     <string>&amp;Правка</string>
+    </property>
+    <addaction name="actSelect"/>
+    <addaction name="actAddNode"/>
+    <addaction name="actAddEdge"/>
+    <addaction name="separator"/>
+    <addaction name="actSetSource"/>
+    <addaction name="actSetSink"/>
+    <addaction name="actEditCap"/>
+    <addaction name="actReverse"/>
+    <addaction name="actToggleFail"/>
+    <addaction name="actRestoreAll"/>
+    <addaction name="separator"/>
+    <addaction name="actDelete"/>
+    <addaction name="actSelectAll"/>
+   </widget>
+   <widget class="QMenu" name="menuView">
+    <property name="title">
+     <string>&amp;Вид</string>
+    </property>
+    <addaction name="actZoomIn"/>
+    <addaction name="actZoomOut"/>
+    <addaction name="actFitAll"/>
+    <addaction name="separator"/>
+    <addaction name="actShowCut"/>
+    <addaction name="actShowResults"/>
+    <addaction name="actShowGrid"/>
+   </widget>
+   <widget class="QMenu" name="menuCompute">
+    <property name="title">
+     <string>&amp;Расчёт</string>
+    </property>
+    <addaction name="actCompute"/>
+    <addaction name="actStep"/>
+    <addaction name="actRobust"/>
+    <addaction name="actReport"/>
+    <addaction name="separator"/>
+    <addaction name="actShowIssues"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>&amp;Справка</string>
+    </property>
+    <addaction name="actLegend"/>
+    <addaction name="actAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuEdit"/>
+   <addaction name="menuView"/>
+   <addaction name="menuCompute"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QToolBar" name="mainToolBar">
+   <property name="windowTitle">
+    <string>Инструменты</string>
+   </property>
+   <property name="movable">
+    <bool>false</bool>
+   </property>
+   <property name="allowedAreas">
+    <set>Qt::ToolBarArea::TopToolBarArea</set>
+   </property>
+   <property name="toolButtonStyle">
+    <enum>Qt::ToolButtonStyle::ToolButtonTextOnly</enum>
+   </property>
+   <property name="floatable">
+    <bool>false</bool>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actSelect"/>
+   <addaction name="actAddNode"/>
+   <addaction name="actAddEdge"/>
+   <addaction name="separator"/>
+   <addaction name="actSetSource"/>
+   <addaction name="actSetSink"/>
+   <addaction name="actEditCap"/>
+   <addaction name="actReverse"/>
+   <addaction name="actDelete"/>
+   <addaction name="separator"/>
+   <addaction name="actCompute"/>
+   <addaction name="actStep"/>
+   <addaction name="separator"/>
+   <addaction name="actShowCut"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QDockWidget" name="dockResults">
+   <property name="minimumSize">
+    <size>
+     <width>460</width>
+     <height>172</height>
+    </size>
+   </property>
+   <property name="features">
+    <set>QDockWidget::DockWidgetFeature::NoDockWidgetFeatures</set>
+   </property>
+   <property name="allowedAreas">
+    <set>Qt::DockWidgetArea::RightDockWidgetArea</set>
+   </property>
+   <property name="windowTitle">
+    <string>Результаты и проверка</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockContents">
+    <layout class="QVBoxLayout" name="dockLayout">
+     <property name="leftMargin">
+      <number>4</number>
+     </property>
+     <property name="topMargin">
+      <number>4</number>
+     </property>
+     <property name="rightMargin">
+      <number>4</number>
+     </property>
+     <property name="bottomMargin">
+      <number>4</number>
+     </property>
+     <item>
+      <widget class="QTabWidget" name="tabs">
+       <property name="currentIndex">
+        <number>0</number>
+       </property>
+       <widget class="QWidget" name="tabResult">
+        <attribute name="title">
+         <string>Результат</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="resultLayout">
+         <item>
+          <widget class="QLabel" name="labelSummary">
+           <property name="text">
+            <string>Расчёт не выполнен.</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::TextFormat::RichText</enum>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="tableEdges">
+           <property name="editTriggers">
+            <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
+           </property>
+           <property name="alternatingRowColors">
+            <bool>true</bool>
+           </property>
+           <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+           </property>
+           <column>
+            <property name="text">
+             <string>Ребро</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Поток</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Пропускная способность</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Загрузка, %</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>В разрезе</string>
+            </property>
+           </column>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="tabIssues">
+        <attribute name="title">
+         <string>Проверка</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="issuesLayout">
+         <item>
+          <widget class="QListWidget" name="listIssues">
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="tabLegend">
+        <attribute name="title">
+         <string>Обозначения</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="legendLayout">
+         <item>
+          <widget class="QTextBrowser" name="textLegend"/>
+         </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="tabSteps">
+        <attribute name="title">
+         <string>Шаги</string>
+        </attribute>
+        <layout class="QVBoxLayout" name="stepsLayout">
+         <item>
+          <widget class="QLabel" name="labelStep">
+           <property name="text">
+            <string>Пошаговый режим выключен.</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::TextFormat::RichText</enum>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="stepButtonsLayout">
+           <item>
+            <widget class="QPushButton" name="btnStepFirst">
+             <property name="text">
+              <string>В начало</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnStepPrev">
+             <property name="text">
+              <string>Назад</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnStepNext">
+             <property name="text">
+              <string>Вперёд</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnStepLast">
+             <property name="text">
+              <string>К концу</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QListWidget" name="listSteps"/>
+         </item>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <action name="actNew">
+   <property name="text">
+    <string>Новый проект</string>
+   </property>
+   <property name="statusTip">
+    <string>Создать пустую сеть</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+N</string>
+   </property>
+  </action>
+  <action name="actOpen">
+   <property name="text">
+    <string>Открыть…</string>
+   </property>
+   <property name="statusTip">
+    <string>Открыть проект из JSON-файла</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+O</string>
+   </property>
+  </action>
+  <action name="actSave">
+   <property name="text">
+    <string>Сохранить</string>
+   </property>
+   <property name="statusTip">
+    <string>Сохранить проект</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+S</string>
+   </property>
+  </action>
+  <action name="actSaveAs">
+   <property name="text">
+    <string>Сохранить как…</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Shift+S</string>
+   </property>
+  </action>
+  <action name="actImportCsv">
+   <property name="text">
+    <string>Импорт списка рёбер (CSV)…</string>
+   </property>
+   <property name="statusTip">
+    <string>Создать сеть из CSV-файла: from, to, capacity</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+I</string>
+   </property>
+  </action>
+  <action name="actExportPng">
+   <property name="text">
+    <string>Сеть в &amp;PNG…</string>
+   </property>
+   <property name="statusTip">
+    <string>Сохранить изображение сети в формате PNG</string>
+   </property>
+  </action>
+  <action name="actExportSvg">
+   <property name="text">
+    <string>Сеть в &amp;SVG…</string>
+   </property>
+   <property name="statusTip">
+    <string>Сохранить векторное изображение сети в формате SVG</string>
+   </property>
+  </action>
+  <action name="actExportCsv">
+   <property name="text">
+    <string>Таблицу потоков в &amp;CSV…</string>
+   </property>
+   <property name="statusTip">
+    <string>Сохранить таблицу потоков по рёбрам (нужен расчёт)</string>
+   </property>
+  </action>
+  <action name="actExportJson">
+   <property name="text">
+    <string>Результат в &amp;JSON…</string>
+   </property>
+   <property name="statusTip">
+    <string>Сохранить результат расчёта в JSON (нужен расчёт)</string>
+   </property>
+  </action>
+  <action name="actExit">
+   <property name="text">
+    <string>Выход</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Q</string>
+   </property>
+  </action>
+  <action name="actSelect">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Выбор</string>
+   </property>
+   <property name="toolTip">
+    <string>Выбор и перемещение (V, Esc)</string>
+   </property>
+   <property name="shortcut">
+    <string>V</string>
+   </property>
+  </action>
+  <action name="actAddNode">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Узел</string>
+   </property>
+   <property name="toolTip">
+    <string>Добавить узел (N)</string>
+   </property>
+   <property name="shortcut">
+    <string>N</string>
+   </property>
+  </action>
+  <action name="actAddEdge">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Ребро</string>
+   </property>
+   <property name="toolTip">
+    <string>Добавить ребро (E)</string>
+   </property>
+   <property name="shortcut">
+    <string>E</string>
+   </property>
+  </action>
+  <action name="actSetSource">
+   <property name="text">
+    <string>Назначить истоком</string>
+   </property>
+   <property name="iconText">
+    <string>Исток</string>
+   </property>
+   <property name="statusTip">
+    <string>Сделать выделенный узел истоком (повтор – снять)</string>
+   </property>
+  </action>
+  <action name="actSetSink">
+   <property name="text">
+    <string>Назначить стоком</string>
+   </property>
+   <property name="iconText">
+    <string>Сток</string>
+   </property>
+   <property name="statusTip">
+    <string>Сделать выделенный узел стоком (повтор – снять)</string>
+   </property>
+  </action>
+  <action name="actEditCap">
+   <property name="text">
+    <string>Пропускная способность…</string>
+   </property>
+   <property name="iconText">
+    <string>Проп. способность</string>
+   </property>
+   <property name="statusTip">
+    <string>Изменить пропускную способность выделенных рёбер</string>
+   </property>
+   <property name="shortcut">
+    <string>F2</string>
+   </property>
+  </action>
+  <action name="actReverse">
+   <property name="text">
+    <string>Развернуть ребро</string>
+   </property>
+   <property name="iconText">
+    <string>Развернуть</string>
+   </property>
+   <property name="statusTip">
+    <string>Сменить направление выделенных рёбер</string>
+   </property>
+   <property name="shortcut">
+    <string>R</string>
+   </property>
+  </action>
+  <action name="actToggleFail">
+   <property name="text">
+    <string>Отказ: отключить / включить</string>
+   </property>
+   <property name="iconText">
+    <string>Отказ</string>
+   </property>
+   <property name="statusTip">
+    <string>Имитировать отказ выделенных рёбер и узлов (повторное нажатие возвращает в работу)</string>
+   </property>
+   <property name="shortcut">
+    <string>X</string>
+   </property>
+  </action>
+  <action name="actRestoreAll">
+   <property name="text">
+    <string>Вернуть в работу все элементы</string>
+   </property>
+   <property name="statusTip">
+    <string>Снять отказ со всех рёбер и узлов</string>
+   </property>
+  </action>
+  <action name="actDelete">
+   <property name="text">
+    <string>Удалить</string>
+   </property>
+   <property name="toolTip">
+    <string>Удалить выделенное (Del / Backspace)</string>
+   </property>
+  </action>
+  <action name="actSelectAll">
+   <property name="text">
+    <string>Выделить всё</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+A</string>
+   </property>
+  </action>
+  <action name="actZoomIn">
+   <property name="text">
+    <string>Увеличить</string>
+   </property>
+  </action>
+  <action name="actZoomOut">
+   <property name="text">
+    <string>Уменьшить</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+-</string>
+   </property>
+  </action>
+  <action name="actFitAll">
+   <property name="text">
+    <string>Показать всё</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+0</string>
+   </property>
+  </action>
+  <action name="actShowCut">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Показывать минимальный разрез</string>
+   </property>
+   <property name="iconText">
+    <string>Мин. разрез</string>
+   </property>
+   <property name="statusTip">
+    <string>Подсвечивать рёбра минимального разреза после расчёта</string>
+   </property>
+  </action>
+  <action name="actShowResults">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Панель результатов</string>
+   </property>
+   <property name="shortcut">
+    <string>F9</string>
+   </property>
+  </action>
+  <action name="actShowGrid">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Показывать &amp;сетку</string>
+   </property>
+   <property name="statusTip">
+    <string>Клетчатое поле или белый фон</string>
+   </property>
+  </action>
+  <action name="actCompute">
+   <property name="text">
+    <string>Рассчитать максимальный поток</string>
+   </property>
+   <property name="iconText">
+    <string>Рассчитать</string>
+   </property>
+   <property name="statusTip">
+    <string>Запустить расчёт выбранным алгоритмом</string>
+   </property>
+   <property name="shortcut">
+    <string>F5</string>
+   </property>
+  </action>
+  <action name="actStep">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Пошаговый режим</string>
+   </property>
+   <property name="iconText">
+    <string>Пошагово</string>
+   </property>
+   <property name="statusTip">
+    <string>Показать работу алгоритма по шагам: увеличивающие пути</string>
+   </property>
+   <property name="shortcut">
+    <string>F6</string>
+   </property>
+  </action>
+  <action name="actRobust">
+   <property name="text">
+    <string>Устойчивость сети (отказы)…</string>
+   </property>
+   <property name="statusTip">
+    <string>Выяснить, отказ каких рёбер и узлов сильнее всего снижает максимальный поток</string>
+   </property>
+   <property name="shortcut">
+    <string>F8</string>
+   </property>
+  </action>
+  <action name="actReport">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string>Отчёт…</string>
+   </property>
+   <property name="statusTip">
+    <string>Будет доступно в следующей версии</string>
+   </property>
+  </action>
+  <action name="actShowIssues">
+   <property name="text">
+    <string>Показать проверку сети</string>
+   </property>
+   <property name="shortcut">
+    <string>F7</string>
+   </property>
+  </action>
+  <action name="actLegend">
+   <property name="text">
+    <string>Обозначения и управление</string>
+   </property>
+   <property name="shortcut">
+    <string>F1</string>
+   </property>
+  </action>
+  <action name="actAbout">
+   <property name="text">
+    <string>О программе</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>GraphView</class>
+   <extends>QGraphicsView</extends>
+   <header>graphview.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
